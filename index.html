@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Whoshax Ultra X</title>
+
+<!-- FONT -->
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+scroll-behavior:smooth;
+}
+
+body{
+font-family:'Orbitron',sans-serif;
+background:black;
+color:white;
+overflow-x:hidden;
+}
+
+/* 3D BG */
+#bg{
+position:fixed;
+top:0;
+left:0;
+z-index:-5;
+}
+
+/* OVERLAY */
+.overlay{
+position:fixed;
+width:100%;
+height:100%;
+background:
+radial-gradient(circle at center,
+rgba(0,255,255,.08),
+black 70%);
+z-index:-4;
+}
+
+/* LOADER */
+#loader{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:black;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+z-index:99999;
+transition:1s;
+}
+
+#loader h1{
+font-size:90px;
+background:linear-gradient(90deg,cyan,magenta);
+-webkit-background-clip:text;
+color:transparent;
+animation:pulse 2s infinite;
+}
+
+.loading{
+width:300px;
+height:6px;
+border-radius:10px;
+background:linear-gradient(90deg,cyan,magenta);
+margin-top:20px;
+animation:load 2s infinite;
+}
+
+@keyframes load{
+0%{width:0;}
+100%{width:300px;}
+}
+
+@keyframes pulse{
+0%{transform:scale(1);}
+50%{transform:scale(1.08);}
+100%{transform:scale(1);}
+}
+
+/* NAV */
+nav{
+position:sticky;
+top:0;
+display:flex;
+justify-content:space-between;
+padding:20px 40px;
+background:rgba(0,0,0,.45);
+backdrop-filter:blur(15px);
+z-index:999;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+margin-left:25px;
+transition:.3s;
+}
+
+nav a:hover{
+color:cyan;
+text-shadow:0 0 15px cyan;
+}
+
+/* HERO */
+header{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:20px;
+}
+
+header h1{
+font-size:110px;
+background:linear-gradient(90deg,cyan,magenta);
+-webkit-background-clip:text;
+color:transparent;
+text-shadow:0 0 40px cyan;
+}
+
+.bio{
+margin-top:15px;
+font-size:22px;
+opacity:.8;
+}
+
+.btn{
+margin-top:35px;
+padding:16px 40px;
+border-radius:40px;
+background:linear-gradient(90deg,cyan,magenta);
+text-decoration:none;
+color:white;
+font-weight:bold;
+transition:.4s;
+box-shadow:0 0 25px cyan;
+}
+
+.btn:hover{
+transform:scale(1.1);
+box-shadow:0 0 50px magenta;
+}
+
+/* SECTION */
+section{
+padding:100px 30px;
+}
+
+.title{
+font-size:50px;
+text-align:center;
+margin-bottom:50px;
+}
+
+/* GRID */
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:30px;
+}
+
+/* CARD */
+.card{
+background:rgba(255,255,255,.05);
+backdrop-filter:blur(18px);
+padding:30px;
+border-radius:25px;
+transition:.5s;
+border:1px solid rgba(255,255,255,.08);
+}
+
+.card:hover{
+transform:
+translateY(-15px)
+rotateX(6deg)
+scale(1.04);
+
+box-shadow:
+0 0 30px cyan,
+0 0 60px magenta;
+}
+
+/* CURSOR */
+.cursor{
+position:fixed;
+width:90px;
+height:90px;
+border-radius:50%;
+pointer-events:none;
+background:
+radial-gradient(circle,
+rgba(0,255,255,.4),
+transparent);
+
+transform:translate(-50%,-50%);
+z-index:9999;
+mix-blend-mode:screen;
+}
+
+/* TRAIL */
+.trail{
+position:fixed;
+width:22px;
+height:22px;
+border-radius:50%;
+pointer-events:none;
+filter:blur(5px);
+z-index:9998;
+}
+
+/* FLOATING BALLS */
+.ball{
+position:absolute;
+border-radius:50%;
+filter:blur(40px);
+opacity:.4;
+animation:float 10s infinite alternate;
+}
+
+.ball1{
+width:300px;
+height:300px;
+background:cyan;
+top:10%;
+left:-100px;
+}
+
+.ball2{
+width:350px;
+height:350px;
+background:magenta;
+bottom:10%;
+right:-100px;
+}
+
+@keyframes float{
+from{
+transform:translateY(0);
+}
+to{
+transform:translateY(80px);
+}
+}
+
+/* CHAT */
+.chat-btn{
+position:fixed;
+right:20px;
+bottom:20px;
+width:75px;
+height:75px;
+border-radius:50%;
+background:linear-gradient(45deg,cyan,magenta);
+display:flex;
+justify-content:center;
+align-items:center;
+font-size:34px;
+cursor:pointer;
+z-index:999;
+box-shadow:0 0 30px cyan;
+}
+
+.chat-box{
+position:fixed;
+right:20px;
+bottom:110px;
+width:340px;
+height:450px;
+background:rgba(0,0,0,.88);
+backdrop-filter:blur(20px);
+border-radius:25px;
+overflow:hidden;
+display:none;
+flex-direction:column;
+z-index:999;
+border:1px solid rgba(255,255,255,.08);
+}
+
+.chat-header{
+padding:18px;
+text-align:center;
+font-weight:bold;
+background:linear-gradient(90deg,cyan,magenta);
+}
+
+.chat-messages{
+flex:1;
+padding:15px;
+overflow-y:auto;
+}
+
+.bot,.user{
+padding:12px;
+margin:10px 0;
+border-radius:12px;
+}
+
+.bot{
+background:rgba(255,255,255,.08);
+}
+
+.user{
+background:rgba(0,255,255,.15);
+text-align:right;
+}
+
+.chat-box input{
+padding:15px;
+border:none;
+outline:none;
+background:black;
+color:white;
+}
+
+.chat-box button{
+padding:15px;
+border:none;
+background:linear-gradient(90deg,cyan,magenta);
+color:white;
+cursor:pointer;
+}
+
+/* MUSIC PLAYER */
+.music{
+position:fixed;
+left:20px;
+bottom:20px;
+background:rgba(255,255,255,.05);
+padding:15px 20px;
+border-radius:20px;
+backdrop-filter:blur(15px);
+z-index:999;
+}
+
+/* FOOTER */
+footer{
+padding:40px;
+text-align:center;
+opacity:.6;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+<h1>WHOSHAX</h1>
+<div class="loading"></div>
+</div>
+
+<!-- FLOATING LIGHT -->
+<div class="ball ball1"></div>
+<div class="ball ball2"></div>
+
+<!-- 3D -->
+<canvas id="bg"></canvas>
+<div class="overlay"></div>
+
+<!-- CURSOR -->
+<div class="cursor" id="cursor"></div>
+
+<!-- NAV -->
+<nav>
+
+<b>WHOSHAX</b>
+
+<div>
+<a href="#">Home</a>
+<a href="#">Blog</a>
+<a href="#">About</a>
+</div>
+
+</nav>
+
+<!-- HERO -->
+<header>
+
+<h1>WHOSHAX</h1>
+
+<p class="bio">
+Shaxriyor • Developer • Gamer • Cyberpunk Creator 🚀
+</p>
+
+<a href="https://t.me/whoshax" target="_blank" class="btn">
+Telegram
+</a>
+
+</header>
+
+<!-- ABOUT -->
+<section>
+
+<h2 class="title">
+About Me
+</h2>
+
+<div class="grid">
+
+<div class="card">
+<h3>Frontend</h3>
+<p>
+Modern premium saytlar yarataman.
+</p>
+</div>
+
+<div class="card">
+<h3>Gaming</h3>
+<p>
+Cyberpunk va futuristic dizaynlarni yoqtiraman.
+</p>
+</div>
+
+<div class="card">
+<h3>Future</h3>
+<p>
+Kuchli fullstack developer bo‘lish yo‘lida ketayapman.
+</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- BLOG -->
+<section>
+
+<h2 class="title">
+Blog
+</h2>
+
+<div class="grid">
+
+<div class="card">
+<h3>HTML</h3>
+<p>
+Web sayt skeleti.
+</p>
+</div>
+
+<div class="card">
+<h3>CSS</h3>
+<p>
+Design va animatsiyalar.
+</p>
+</div>
+
+<div class="card">
+<h3>JavaScript</h3>
+<p>
+Interaktivlik va effektlar.
+</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- CHAT -->
+<div class="chat-btn" onclick="toggleChat()">
+🤖
+</div>
+
+<div class="chat-box" id="chatBox">
+
+<div class="chat-header">
+Whoshax AI
+</div>
+
+<div class="chat-messages" id="messages">
+
+<div class="bot">
+Salom 👋 Men Whoshax AI
+</div>
+
+</div>
+
+<input
+type="text"
+id="userInput"
+placeholder="Savol yoz..."
+>
+
+<button onclick="sendMessage()">
+Yuborish
+</button>
+
+</div>
+
+<!-- MUSIC -->
+<div class="music">
+🎵 Cyberpunk Mode
+</div>
+
+<audio id="music" loop>
+<source src="https://files.catbox.moe/8m6m14.mp3" type="audio/mp3">
+</audio>
+
+<footer>
+© 2026 WHOSHAX
+</footer>
+
+<!-- THREE -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+
+<script>
+
+/* LOADER */
+window.addEventListener("load",()=>{
+
+setTimeout(()=>{
+loader.style.opacity="0";
+
+setTimeout(()=>{
+loader.style.display="none";
+},1000);
+
+},2500);
+
+});
+
+/* MUSIC */
+document.body.addEventListener("click",()=>{
+
+music.play();
+
+},{once:true});
+
+/* THREE JS */
+const canvas=document.getElementById("bg");
+
+const scene=new THREE.Scene();
+
+const camera=
+new THREE.PerspectiveCamera(
+75,
+innerWidth/innerHeight,
+0.1,
+1000
+);
+
+const renderer=
+new THREE.WebGLRenderer({
+canvas,
+alpha:true
+});
+
+renderer.setSize(innerWidth,innerHeight);
+
+const geometry=
+new THREE.BufferGeometry();
+
+const count=10000;
+
+const positions=
+new Float32Array(count*3);
+
+for(let i=0;i<count*3;i++){
+
+positions[i]=
+(Math.random()-0.5)*2500;
+
+}
+
+geometry.setAttribute(
+'position',
+new THREE.BufferAttribute(
+positions,3
+)
+);
+
+const material=
+new THREE.PointsMaterial({
+color:0xffffff,
+size:1.2
+});
+
+const stars=
+new THREE.Points(
+geometry,
+material
+);
+
+scene.add(stars);
+
+camera.position.z=5;
+
+let mouseX=0;
+let mouseY=0;
+
+document.addEventListener(
+"mousemove",
+e=>{
+
+mouseX=
+(e.clientX/innerWidth-.5)*2;
+
+mouseY=
+(e.clientY/innerHeight-.5)*2;
+
+}
+);
+
+function animate(){
+
+requestAnimationFrame(
+animate
+);
+
+stars.rotation.y+=0.0005;
+stars.rotation.x+=0.0002;
+
+camera.position.x +=
+(mouseX*5-camera.position.x)
+*0.02;
+
+camera.position.y +=
+(-mouseY*5-camera.position.y)
+*0.02;
+
+renderer.render(scene,camera);
+
+}
+
+animate();
+
+/* CURSOR */
+const cursor=
+document.getElementById(
+"cursor"
+);
+
+document.addEventListener(
+"mousemove",
+e=>{
+
+cursor.style.left=
+e.clientX+"px";
+
+cursor.style.top=
+e.clientY+"px";
+
+const trail=
+document.createElement("div");
+
+trail.className="trail";
+
+trail.style.left=
+e.clientX+"px";
+
+trail.style.top=
+e.clientY+"px";
+
+trail.style.background=
+["cyan","magenta","yellow"]
+[Math.floor(Math.random()*3)];
+
+document.body.appendChild(
+trail
+);
+
+setTimeout(()=>{
+trail.remove();
+},400);
+
+}
+);
+
+/* CHAT */
+function toggleChat(){
+
+const box=
+document.getElementById(
+"chatBox"
+);
+
+if(box.style.display==="flex"){
+
+box.style.display="none";
+
+}else{
+
+box.style.display="flex";
+
+}
+
+}
+
+function sendMessage(){
+
+const input=
+document.getElementById(
+"userInput"
+);
+
+const messages=
+document.getElementById(
+"messages"
+);
+
+if(input.value.trim()==="")
+return;
+
+messages.innerHTML += `
+<div class="user">
+${input.value}
+</div>
+`;
+
+let text=
+input.value.toLowerCase();
+
+let reply="Qiziq 😎";
+
+if(text.includes("salom")){
+reply="Salom 👋";
+}
+
+if(text.includes("html")){
+reply="HTML sayt skeleti 🚀";
+}
+
+if(text.includes("css")){
+reply="CSS saytni chiroyli qiladi 🎨";
+}
+
+if(text.includes("javascript")){
+reply="JavaScript saytni jonlantiradi ⚡";
+}
+
+setTimeout(()=>{
+
+messages.innerHTML += `
+<div class="bot">
+${reply}
+</div>
+`;
+
+messages.scrollTop=
+messages.scrollHeight;
+
+},500);
+
+input.value="";
+
+}
+
+/* RESIZE */
+window.addEventListener(
+"resize",
+()=>{
+
+camera.aspect=
+innerWidth/innerHeight;
+
+camera.updateProjectionMatrix();
+
+renderer.setSize(
+innerWidth,
+innerHeight
+);
+
+}
+);
+
+</script>
+
+</body>
+</html>
